@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Мой список — Mini-Wishlist{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Личный список покупок</p>
+    <h1>Планы, которые легко превратить в покупки</h1>
+    <p>Сохраняйте идеи, приоритеты и ссылки — всё в одном аккуратном списке.</p>
+  </div>
+  <div class="stats">
+    <div><strong>{{ total_count }}</strong><span>всего</span></div>
+    <div><strong>{{ completed_count }}</strong><span>куплено</span></div>
+    <div><strong>{{ '%.2f'|format(planned_sum) }} ₽</strong><span>в планах</span></div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-heading">
+    <div><p class="eyebrow">Новая запись</p><h2>Добавить товар</h2></div>
+    <a class="text-link" href="/categories">Настроить категории →</a>
+  </div>
+  <form class="item-form" action="/items" method="post">
+    {% set item = none %}
+    {% include "_item_form.html" %}
+    <button class="primary span-2" type="submit">Добавить в список</button>
+  </form>
+</section>
+
+<section class="items-section">
+  <div class="section-heading"><div><p class="eyebrow">Ваши планы</p><h2>Список желаний</h2></div></div>
+  {% if items %}
+    <div class="item-list">
+      {% for item in items %}
+        <article class="item-card {% if item.is_completed %}completed{% endif %}">
+          <form action="/items/{{ item.id }}/toggle" method="post">
+            <button class="check" title="Изменить статус" aria-label="Изменить статус">{% if item.is_completed %}✓{% endif %}</button>
+          </form>
+          <div class="item-main">
+            <div class="item-title-row">
+              <h3>{{ item.title }}</h3>
+              <span class="priority {{ item.priority }}">{{ priorities[item.priority] }}</span>
+            </div>
+            <div class="meta">
+              <span>{{ item.category.name if item.category else 'Без категории' }}</span>
+              <span>{{ item.quantity }} шт.</span>
+              {% if item.price is not none %}<span>{{ item.price }} ₽</span>{% endif %}
+              <span>{{ item.created_at.strftime('%d.%m.%Y') }}</span>
+            </div>
+            {% if item.url %}<a class="product-link" href="{{ item.url }}" target="_blank" rel="noreferrer">Открыть страницу товара ↗</a>{% endif %}
+          </div>
+          <div class="actions">
+            <a class="secondary" href="/items/{{ item.id }}/edit">Изменить</a>
+            <form action="/items/{{ item.id }}/delete" method="post" onsubmit="return confirm('Удалить этот товар?')">
+              <button class="danger" type="submit">Удалить</button>
+            </form>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty"><strong>Список пока пуст</strong><span>Добавьте первый товар с помощью формы выше.</span></div>
+  {% endif %}
+</section>
+{% endblock %}
+

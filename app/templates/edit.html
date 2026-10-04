@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Редактирование — Mini-Wishlist{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <div class="section-heading"><div><p class="eyebrow">Карточка товара</p><h1>Редактировать запись</h1></div></div>
+  <form class="item-form" action="/items/{{ item.id }}/edit" method="post">
+    {% include "_item_form.html" %}
+    <div class="form-actions span-2">
+      <a class="secondary" href="/">Отмена</a>
+      <button class="primary" type="submit">Сохранить</button>
+    </div>
+  </form>
+</section>
+{% endblock %}
+

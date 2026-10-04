@@ -1,0 +1,34 @@
+<label class="field span-2">
+  <span>Название *</span>
+  <input name="title" maxlength="200" required value="{{ item.title if item else '' }}" placeholder="Например, беспроводные наушники">
+</label>
+<label class="field">
+  <span>Категория</span>
+  <select name="category_id">
+    <option value="">Без категории</option>
+    {% for category in categories %}
+      <option value="{{ category.id }}" {% if item and item.category_id == category.id %}selected{% endif %}>{{ category.name }}</option>
+    {% endfor %}
+  </select>
+</label>
+<label class="field">
+  <span>Приоритет</span>
+  <select name="priority">
+    {% for value, label in priorities.items() %}
+      <option value="{{ value }}" {% if (item and item.priority == value) or (not item and value == 'medium') %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+</label>
+<label class="field">
+  <span>Цена, ₽</span>
+  <input name="price" inputmode="decimal" value="{{ item.price if item and item.price is not none else '' }}" placeholder="0,00">
+</label>
+<label class="field">
+  <span>Количество *</span>
+  <input name="quantity" type="number" min="1" step="1" required value="{{ item.quantity if item else 1 }}">
+</label>
+<label class="field span-2">
+  <span>Ссылка на товар</span>
+  <input name="url" type="url" maxlength="1000" value="{{ item.url if item and item.url else '' }}" placeholder="https://example.com/product">
+</label>
+

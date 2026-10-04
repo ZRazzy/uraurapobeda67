@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Mini-Wishlist{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Mini-Wishlist</a>
+    <nav>
+      <a href="/">Список</a>
+      <a href="/categories">Категории</a>
+      <a href="/docs" target="_blank" rel="noreferrer">API</a>
+    </nav>
+  </header>
+  <main class="container">
+    {% if request.query_params.get('message') %}
+      <div class="notice success">{{ request.query_params.get('message') }}</div>
+    {% endif %}
+    {% if request.query_params.get('error') %}
+      <div class="notice error">{{ request.query_params.get('error') }}</div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
+
