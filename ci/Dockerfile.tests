@@ -1,0 +1,8 @@
+ARG APP_IMAGE=mini-wishlist-app:local
+FROM ${APP_IMAGE}
+
+COPY requirements-test.txt .
+RUN python -m pip install --no-cache-dir -r requirements-test.txt
+COPY tests tests
+
+CMD ["sh", "-ec", "alembic upgrade head && python -m pytest -q -p no:cacheprovider --junitxml=/reports/junit.xml"]
