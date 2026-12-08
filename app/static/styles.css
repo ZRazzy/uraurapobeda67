@@ -47,6 +47,9 @@ button, .secondary { border: 0; border-radius: 11px; padding: 11px 15px; font: i
 .secondary { color: var(--green); background: var(--mint); }
 .danger { color: var(--red); background: #f9eaea; }
 .items-section { padding-top: 50px; }
+.category-filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; max-width: 100%; }
+.category-filter .field { min-width: min(185px, 100%); max-width: 100%; }
+.category-filter .text-link { padding: 11px 6px; }
 .item-list { display: grid; gap: 12px; }
 .item-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
 .item-card.completed { opacity: .65; }
