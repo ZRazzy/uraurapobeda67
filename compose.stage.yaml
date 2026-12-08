@@ -1,0 +1,4 @@
+services:
+  app:
+    build: !reset null
+    image: ${WISHLIST_IMAGE:?Set WISHLIST_IMAGE to the release image digest}

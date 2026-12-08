@@ -2,7 +2,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from urllib.parse import quote, urlparse
 
-from fastapi import Depends, FastAPI, Form, HTTPException, Request
+from fastapi import Depends, FastAPI, Form, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -119,13 +119,18 @@ def health(db: Session = Depends(get_db)):
 
 
 @app.get("/", response_class=HTMLResponse)
-def dashboard(request: Request, db: Session = Depends(get_db)):
+def dashboard(
+    request: Request,
+    category_id: int = Query(0, ge=0),
+    db: Session = Depends(get_db),
+):
     items = db.scalars(
         select(Item)
         .options(selectinload(Item.category))
         .order_by(Item.is_completed, Item.created_at.desc())
     ).all()
     categories = db.scalars(select(Category).order_by(Category.name)).all()
+    selected_category_id = category_id if any(category.id == category_id for category in categories) else 0
     total_count = len(items)
     completed_count = sum(1 for item in items if item.is_completed)
     planned_sum = sum(
@@ -133,12 +138,16 @@ def dashboard(request: Request, db: Session = Depends(get_db)):
         for item in items
         if not item.is_completed
     )
+    if selected_category_id:
+        items = [item for item in items if item.category_id == selected_category_id]
+
     return templates.TemplateResponse(
         request,
         "index.html",
         {
             "items": items,
             "categories": categories,
+            "selected_category_id": selected_category_id,
             "priorities": PRIORITIES,
             "total_count": total_count,
             "completed_count": completed_count,
