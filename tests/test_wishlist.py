@@ -142,3 +142,26 @@ def test_invalid_form_does_not_create_item(client, db, field, value):
     assert response.status_code == 303
     assert "error" in parse_qs(urlsplit(response.headers["location"]).query)
     assert db.scalars(select(Item).where(Item.title == "Некорректная запись")).first() is None
+
+
+def test_item_note_is_saved_edited_and_cleared(client, db):
+    item_id = new_item(client, db, "Настольная лампа", notes="  Проверить размер  ")
+    assert db.get(Item, item_id).notes == "Проверить размер"
+    assert "Проверить размер" in client.get("/").text
+    response = client.post(
+        f"/items/{item_id}/edit", data={"title": "Настольная лампа", "notes": "Тёплый свет"}
+    )
+    assert response.status_code == 303
+    assert db.get(Item, item_id).notes == "Тёплый свет"
+    response = client.post(
+        f"/items/{item_id}/edit", data={"title": "Настольная лампа", "notes": ""}
+    )
+    assert response.status_code == 303
+    assert db.get(Item, item_id).notes is None
+
+
+def test_reject_note_over_500_characters(client, db):
+    response = client.post("/items", data={"title": "Длинная заметка", "notes": "я" * 501})
+    assert response.status_code == 303
+    assert "error" in parse_qs(urlsplit(response.headers["location"]).query)
+    assert db.scalars(select(Item).where(Item.title == "Длинная заметка")).first() is None

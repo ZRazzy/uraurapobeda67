@@ -38,8 +38,8 @@ h3 { font-size: 1.15rem; margin-bottom: 0; }
 .item-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .field { display: flex; flex-direction: column; gap: 7px; }
 .field span { font-size: .82rem; color: var(--muted); font-weight: 700; }
-.field input, .field select { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fbfcfa; padding: 12px 13px; font: inherit; color: var(--ink); outline: none; }
-.field input:focus, .field select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(23, 107, 77, .12); }
+.field input, .field select, .field textarea { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fbfcfa; padding: 12px 13px; font: inherit; color: var(--ink); outline: none; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(23, 107, 77, .12); }
 .span-2 { grid-column: span 2; }
 button, .secondary { border: 0; border-radius: 11px; padding: 11px 15px; font: inherit; font-weight: 780; cursor: pointer; text-decoration: none; text-align: center; }
 .primary { color: white; background: var(--green); }
@@ -56,6 +56,8 @@ button, .secondary { border: 0; border-radius: 11px; padding: 11px 15px; font: i
 .item-card.completed h3 { text-decoration: line-through; }
 .check { width: 30px; height: 30px; padding: 0; border: 2px solid #9cb1a4; background: white; color: white; border-radius: 9px; }
 .completed .check { background: var(--green); border-color: var(--green); }
+.field textarea { resize: vertical; }
+.item-note { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .item-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .priority { border-radius: 999px; padding: 4px 8px; font-size: .7rem; font-weight: 820; }
 .priority.high { background: #f9e2df; color: #9d312a; }

@@ -95,6 +95,7 @@ def apply_item_form(
     quantity: str,
     url: str,
     priority: str,
+    notes: str | None = None,
 ) -> None:
     title = title.strip()
     if not title:
@@ -103,6 +104,12 @@ def apply_item_form(
         raise ValueError("Название не должно превышать 200 символов")
     if priority not in PRIORITIES:
         raise ValueError("Некорректный приоритет")
+
+    if notes is not None:
+        notes = notes.strip()
+        if len(notes) > 500:
+            raise ValueError("Заметка не должна превышать 500 символов")
+        item.notes = notes or None
 
     item.title = title
     item.category_id = parse_category(category_id, db)
@@ -164,11 +171,12 @@ def create_item(
     quantity: str = Form("1"),
     url: str = Form(""),
     priority: str = Form("medium"),
+    notes: str | None = Form(None),
     db: Session = Depends(get_db),
 ):
     item = Item()
     try:
-        apply_item_form(item, db, title, category_id, price, quantity, url, priority)
+        apply_item_form(item, db, title, category_id, price, quantity, url, priority, notes)
     except ValueError as exc:
         return go("/", error=str(exc))
     db.add(item)
@@ -198,13 +206,14 @@ def update_item(
     quantity: str = Form("1"),
     url: str = Form(""),
     priority: str = Form("medium"),
+    notes: str | None = Form(None),
     db: Session = Depends(get_db),
 ):
     item = db.get(Item, item_id)
     if item is None:
         raise HTTPException(404, "Товар не найден")
     try:
-        apply_item_form(item, db, title, category_id, price, quantity, url, priority)
+        apply_item_form(item, db, title, category_id, price, quantity, url, priority, notes)
     except ValueError as exc:
         return go(f"/items/{item_id}/edit", error=str(exc))
     db.commit()

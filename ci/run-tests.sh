@@ -56,4 +56,11 @@ if ! docker cp "$runner:/reports/junit.xml" "$report_dir/junit.xml"; then
     status=1
   fi
 fi
+if [[ "$status" -eq 0 ]]; then
+  bash ci/db-schema.sh dump "$database" > "$report_dir/schema.sql"
+  bash ci/db-schema.sh status "$database" > "$report_dir/schema.status"
+  if [[ -n ${WISHLIST_BUILD_ID:-} || -f db/schema.sql ]]; then
+    diff -u db/schema.sql "$report_dir/schema.sql"
+  fi
+fi
 exit "$status"

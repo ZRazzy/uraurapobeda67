@@ -31,4 +31,7 @@
   <span>Ссылка на товар</span>
   <input name="url" type="url" maxlength="1000" value="{{ item.url if item and item.url else '' }}" placeholder="https://example.com/product">
 </label>
-
+<label class="field span-2">
+  <span>Заметка</span>
+  <textarea name="notes" rows="2" maxlength="500">{{ item.notes if item and item.notes else '' }}</textarea>
+</label>
