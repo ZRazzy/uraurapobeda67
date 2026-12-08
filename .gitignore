@@ -5,3 +5,4 @@ __pycache__/
 .venv/
 mini_wishlist.db
 
+test-results/

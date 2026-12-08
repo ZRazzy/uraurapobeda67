@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+__pycache__
+**/__pycache__
+*.py[cod]
+.pytest_cache
+.venv
+tests
+test-results
+requirements-test.txt
+ci/Dockerfile.tests
+ci/run-tests.sh
