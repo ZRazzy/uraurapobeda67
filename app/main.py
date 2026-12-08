@@ -139,7 +139,7 @@ def dashboard(
         if not item.is_completed
     )
     if selected_category_id:
-        items = [item for item in items if item.category_id == selected_category_id]
+        items = [item for item in items if item.category_id != selected_category_id]
 
     return templates.TemplateResponse(
         request,
