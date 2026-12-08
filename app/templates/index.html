@@ -65,6 +65,7 @@
               {% if item.price is not none %}<span>{{ item.price }} ₽</span>{% endif %}
               <span>{{ item.created_at.strftime('%d.%m.%Y') }}</span>
             </div>
+            {% if item.notes %}<p class="item-note">{{ item.notes }}</p>{% endif %}
             {% if item.url %}<a class="product-link" href="{{ item.url }}" target="_blank" rel="noreferrer">Открыть страницу товара ↗</a>{% endif %}
           </div>
           <div class="actions">

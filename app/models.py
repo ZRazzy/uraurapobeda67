@@ -55,5 +55,7 @@ class Item(Base):
         nullable=False,
     )
 
+    notes: Mapped[str | None] = mapped_column(String(500), nullable=True)
+
     category: Mapped[Category | None] = relationship(back_populates="items")
 
