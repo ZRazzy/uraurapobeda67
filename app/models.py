@@ -6,8 +6,10 @@ from sqlalchemy import (
     CheckConstraint,
     DateTime,
     ForeignKey,
+    Index,
     Numeric,
     String,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -29,6 +31,7 @@ class Category(Base):
 class Item(Base):
     __tablename__ = "items"
     __table_args__ = (
+        Index("ix_items_purchase_order", "is_completed", text("created_at DESC")),
         CheckConstraint("quantity > 0", name="ck_items_quantity_positive"),
         CheckConstraint("price IS NULL OR price >= 0", name="ck_items_price_nonnegative"),
         CheckConstraint(

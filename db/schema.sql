@@ -61,5 +61,6 @@ ALTER TABLE ONLY public.categories
 ALTER TABLE ONLY public.items
     ADD CONSTRAINT items_pkey PRIMARY KEY (id);
 CREATE INDEX ix_items_category_id ON public.items USING btree (category_id);
+CREATE INDEX ix_items_purchase_order ON public.items USING btree (is_completed, created_at DESC);
 ALTER TABLE ONLY public.items
     ADD CONSTRAINT items_category_id_fkey FOREIGN KEY (category_id) REFERENCES public.categories(id) ON DELETE SET NULL;
